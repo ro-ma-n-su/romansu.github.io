@@ -171,25 +171,10 @@
         .close-modal { margin-top: 25px; background: #f0f0f0; border: none; padding: 10px 24px; border-radius: 20px; cursor: pointer; font-weight: 600; color: #555; }
         .close-modal:hover { background: #e0e0e0; }
 
-        /* --- SQL APP 90% WINDOW --- */
-        .modal-content-app { background: var(--sql-bg); width: 90%; height: 90%; border-radius: 24px; display: flex; flex-direction: column; padding: 0; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.3); transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
-        .modal-overlay.active .modal-content-app { transform: scale(1); }
-        .sql-header { background: white; padding: 15px 0; display: flex; justify-content: center; align-items: center; gap: 20px; border-bottom: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; z-index: 10;}
         .btn-sql-back { border: none; background: none; font-size: 1.2rem; cursor: pointer; color: #333; padding: 5px 10px; border-radius: 8px; transition: 0.2s;} .btn-sql-back:hover { background: #eee; }
-        .sql-title { font-weight: 800; font-size: 1.1rem; color: var(--sql-color); display: flex; align-items: center; gap: 8px; }
 
         .toggle-switch { width: 60px; height: 30px; background-color: #eee; border-radius: 30px; position: relative; cursor: pointer; transition: background-color 0.3s; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; box-sizing: border-box; } .toggle-knob { width: 24px; height: 24px; background-color: white; border-radius: 50%; position: absolute; left: 3px; top: 3px; box-shadow: 0 2px 4px rgba(0,0,0,0.2); transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); display: flex; justify-content: center; align-items: center; font-size: 0.7rem; font-weight: 800; color: var(--sql-color); } .toggle-switch.active { background-color: var(--sql-color); } .toggle-switch.active .toggle-knob { transform: translateX(30px); color: var(--sql-color); } .toggle-label { font-size: 0.7rem; font-weight: 700; color: #999; z-index: 0; } .toggle-switch.active .toggle-label-left { color: white; opacity: 0.8; } .toggle-switch:not(.active) .toggle-label-right { color: #555; }
 
-        /* --- MENUS --- */
-        .sql-main-menu { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; width: 100%; background: var(--sql-bg); padding: 20px; text-align: center; }
-        .sql-main-icon { font-size: 4rem; color: var(--sql-color); margin-bottom: 20px; }
-        .sql-main-title { font-family: 'Space Mono', monospace; font-size: 2.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 50px; opacity: 0; transform: translateY(20px); animation: gameTitleLoad 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: 0.2s; }
-        @keyframes gameTitleLoad { to { opacity: 1; transform: translateY(0); } }
-        .sql-menu-btns { display: flex; flex-direction: column; gap: 18px; width: 100%; max-width: 300px; }
-        .sql-menu-btn { background: white; border: 2px solid var(--sql-color); color: var(--sql-color); padding: 16px; border-radius: 50px; font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; opacity: 0; animation: fadeInBtn 0.5s forwards; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .sql-menu-btn:nth-child(1) { animation-delay: 0.4s; } .sql-menu-btn:nth-child(2) { animation-delay: 0.5s; } .sql-menu-btn:nth-child(3) { animation-delay: 0.6s; } .sql-menu-btn:nth-child(4) { animation-delay: 0.7s; } .sql-menu-btn:nth-child(5) { animation-delay: 0.8s; }
-        .sql-menu-btn:hover { background: var(--sql-color); color: white; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(240, 80, 50, 0.2); }
-        @keyframes fadeInBtn { to { opacity: 1; } }
 
         /* QUIZ & GUIDE */
         .sql-body, .sql-body-guide, .sql-body-flash { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; width: 100%; background: var(--sql-bg);}
@@ -461,8 +446,6 @@
             .sql-body, .sql-body-guide, .sql-body-flash, .chat-container { padding: 15px; } 
             .q-text { font-size: 1rem; } 
             .q-btn { padding: 12px; font-size: 0.9rem; } 
-            .modal-content-app { width: 95%; height: 95%; } 
-            .sql-main-title { font-size: 1.6rem; margin-bottom: 30px; } 
             .fc-wrapper { flex-direction: column; gap: 10px; } 
             .fc-box { width: 100%; max-width: 300px; } 
             .desktop-only { display: none !important; } 
@@ -487,6 +470,77 @@
             .tableau-carousel { height: 90px; gap: 10px; }
         }
         @media (min-width: 769px) { .mobile-only { display: none !important; } }
+
+        /* ==========================================
+           --- SQL APP (Toolkit -> SQL): same base layout as Tableau / Python ---
+           ========================================== */
+        .modal-content-sql {
+            background: var(--sql-color);
+            width: 90%; height: 90%;
+            border-radius: 24px;
+            display: flex; flex-direction: row;
+            padding: 30px; gap: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.active .modal-content-sql { transform: scale(1); }
+
+        .sql-sidebar { width: 28%; background: white; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; height: 100%; overflow-y: auto; }
+        .sql-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 25px; }
+        .sql-desc { font-size: 1.05rem; line-height: 1.6; color: #333; margin-top: 10px; }
+        .sql-logo-sidebar { font-size: 4.5rem; align-self: center; color: var(--sql-color); margin-top: 20px; }
+        .sql-header-mobile, .sql-intro-mobile { display: none; }
+
+        .sql-main { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+        .sql-stage { flex: 1; min-height: 0; background: var(--sql-bg); border-radius: 16px; box-shadow: inset 0 0 20px rgba(0,0,0,0.05); overflow: hidden; display: flex; flex-direction: column; }
+
+        /* Menu (landing view) */
+        .sql-menu { flex: 1; min-height: 0; padding: 30px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
+        .sql-stage-title { font-size: 1.3rem; font-weight: 800; color: var(--text-dark); }
+        .sql-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .sql-card { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 24px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; font-family: inherit; color: var(--text-dark); transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+        .sql-card:hover { transform: translateY(-3px); border-color: var(--sql-color); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+        .sql-card:focus-visible { outline: 3px solid var(--sql-color); outline-offset: 2px; }
+        .sql-card-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--sql-color); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .sql-card-title { font-size: 1.15rem; font-weight: 800; }
+        .sql-card-text { font-size: 0.92rem; line-height: 1.5; color: #555; }
+        .sql-card-tag { align-self: flex-start; font-size: 0.72rem; font-weight: 700; color: var(--sql-color); background: #FFF1EC; border-radius: 20px; padding: 4px 10px; }
+
+        /* Bar shown inside a mode: back to menu, mode tabs, language toggle */
+        .sql-bar { display: flex; align-items: stretch; flex-wrap: wrap; gap: 6px 16px; padding: 0 18px; background: #fff; border-bottom: 1px solid #e3e8ee; }
+        .sql-bar-back { align-self: center; margin: 8px 0; background: #f4f4f4; border: none; padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.85rem; color: var(--text-dark); display: flex; gap: 6px; align-items: center; }
+        .sql-bar-back:hover { background: #e0e0e0; }
+        .sql-tabs { display: flex; gap: 22px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+        .sql-tabs::-webkit-scrollbar { display: none; }
+        .sql-tab { border: none; background: none; font-family: inherit; font-weight: 700; font-size: 0.92rem; color: #7a8694; padding: 14px 2px 11px; border-bottom: 3px solid transparent; cursor: pointer; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+        .sql-tab:hover { color: var(--text-dark); }
+        .sql-tab.active { color: var(--sql-color); border-bottom-color: var(--sql-color); }
+        .sql-bar .toggle-switch { align-self: center; margin: 8px 0 8px auto; flex-shrink: 0; }
+
+        .sql-screen { flex: 1; min-height: 0; flex-direction: column; }
+        .sql-mode-title { font-size: 0.95rem; font-weight: 800; color: var(--sql-color); margin-bottom: 14px; text-align: center; }
+        /* the project-guide diagram has to fit the narrower stage */
+        .sql-stage .fc-wrapper { gap: 12px; }
+        .sql-stage .fc-box { width: 180px; padding: 16px; font-size: 0.85rem; min-height: 90px; }
+        .sql-stage .fc-branch-arrows { height: 320px; }
+
+        @media (max-width: 768px) {
+            .modal-content-sql { flex-direction: column; width: 95%; height: 95%; padding: 15px; gap: 15px; }
+            .sql-sidebar { display: none; }
+            .sql-header-mobile { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: white; border-radius: 12px; }
+            .sql-header-mobile i.fa-database { font-size: 1.7rem; color: var(--sql-color); }
+            .sql-main { width: 100%; height: auto; flex: 1; min-height: 0; }
+            .sql-stage { border-radius: 12px; }
+            .sql-menu { padding: 18px; }
+            .sql-intro-mobile { display: block; font-size: 0.95rem; line-height: 1.5; color: #333; }
+            .sql-card-grid { grid-template-columns: 1fr; }
+            .sql-bar { padding: 0 12px; }
+            .sql-bar-back { order: 1; }
+            .sql-bar .toggle-switch { order: 2; }
+            .sql-tabs { order: 3; flex: 1 1 100%; }
+            .sql-stage .fc-box { width: 100%; }
+        }
 
         /* ==========================================
            --- PYTHON APP (Toolkit -> Python) ---
@@ -752,95 +806,131 @@
         </div>
     </div>
 
-    <div id="app-overlay-sql" class="modal-overlay">
-        <div class="modal-content-app" onclick="event.stopPropagation()">
-            
-            <div id="sql-screen-menu" class="sql-main-menu">
-                <i class="fa-solid fa-database sql-main-icon"></i>
-                <h1 class="sql-main-title">SQL : Structured Query Language</h1>
-                <div class="sql-menu-btns">
-                    <button class="sql-menu-btn" onclick="openSQLQuiz()">Play Quiz</button>
-                    <button class="sql-menu-btn" onclick="openSQLGuide()">Project Guide</button>
-                    <button class="sql-menu-btn" onclick="openSQLFlashcards()">Flip Cards</button>
-                    <button class="sql-menu-btn" onclick="openSQLChat()">Chat Log</button>
-                    <button class="sql-menu-btn" onclick="closeSQLApp()">Exit</button>
-                </div>
+    <div id="app-overlay-sql" class="modal-overlay" onclick="sqlOverlayClick(event)">
+        <div class="modal-content-sql" onclick="event.stopPropagation()">
+
+            <div class="sql-header-mobile">
+                <button class="btn-sql-back" onclick="closeSQLApp()" aria-label="Back to toolkit"><i class="fa-solid fa-arrow-left"></i></button>
+                <i class="fa-solid fa-database"></i>
+                <div style="width: 30px;"></div>
             </div>
 
-            <div id="sql-screen-quiz" style="display: none; height: 100%; flex-direction: column;">
-                <div class="sql-header">
-                    <button class="btn-sql-back" onclick="backToSQLMenu()"><i class="fa-solid fa-arrow-left"></i></button>
-                    <div class="sql-title">SQLingo - How confident are you?</div>
-                    <div class="toggle-switch" id="lang-toggle-quiz" onclick="toggleSQLLang()">
-                        <div class="toggle-label toggle-label-left">EN</div><div class="toggle-knob toggle-knob-text">EN</div><div class="toggle-label toggle-label-right">ID</div>
-                    </div>
+            <div class="sql-sidebar">
+                <div class="sql-intro">
+                    <button class="desktop-back" onclick="closeSQLApp()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                    <p class="sql-desc">SQL is my daily driver for pulling, joining and shaping data, mostly on Google BigQuery, Metabase and DBeaver. I use it to build automated reports, feed dashboards and back up discussions with numbers.<br><br>Here you can see how a typical SQL project flows, test yourself with the quiz, flip through the basics, or read how I learned it.</p>
                 </div>
-                <div class="sql-body">
-                    <div id="sql-game-ui" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-                        <div class="quiz-score-board"><span id="q-progress">Question 1/10</span><span id="q-score">Score: 0</span></div>
-                        <div class="quiz-card"><div class="q-topic">SQL Basics</div><div id="q-text" class="q-text">Loading question...</div><div id="q-options" class="q-options"></div></div>
-                        <div id="q-explanation" class="explanation-box"><div class="exp-title">EXPLANATION</div><div id="exp-text" class="exp-text">...</div></div>
-                        <button id="btn-next-q" class="btn-next" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
-                    </div>
-                    <div id="sql-results-ui" class="results-screen">
-                        <div class="res-score" id="final-score">80</div><div class="res-title" id="tier-title">SQL Master</div><div class="res-text" id="tier-text">You are a wizard!</div>
-                        <button class="btn-next" style="display:inline-block;" onclick="openSQLQuiz()">Play Again</button>
-                    </div>
-                </div>
+                <i class="fa-solid fa-database sql-logo-sidebar"></i>
             </div>
 
-            <div id="sql-screen-guide" style="display: none; height: 100%; flex-direction: column;">
-                <div class="sql-header">
-                    <button class="btn-sql-back" onclick="backToSQLMenu()"><i class="fa-solid fa-arrow-left"></i></button>
-                    <div class="sql-title">SQL Project Guide</div>
-                </div>
-                <div class="sql-body-guide">
-                    <div class="guide-title">PROJECT GUIDE</div><div class="guide-subtitle">(Most common use)</div>
-                    <div class="fc-wrapper">
-                        <div class="fc-box"><div class="fc-box-title">DATA SOURCE</div>(Database, dummy training data, etc.)</div>
-                        <i class="fa-solid fa-arrow-right fc-arrow desktop-only"></i><i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i>
-                        <div class="fc-box">Data processing (joining, filtering, etc.)</div>
-                        <div class="fc-branch-arrows desktop-only"><i class="fa-solid fa-arrow-right fc-arrow arrow-up-right"></i><i class="fa-solid fa-arrow-right fc-arrow"></i><i class="fa-solid fa-arrow-right fc-arrow arrow-down-right"></i></div>
-                        <div class="fc-col">
-                            <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Refine the query to be more dynamic, export, then schedule &rarr; <b>automated report</b></div>
-                            <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Connect the query result to Data Visualization tools &rarr; <b>input for dashboard</b></div>
-                            <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Call out specific metrics and communicate to stakeholders &rarr; <b>data-driven discussion</b></div>
+            <div class="sql-main">
+                <div class="sql-stage">
+
+                    <!-- Menu (landing view) -->
+                    <div id="sql-screen-menu" class="sql-menu">
+                        <p class="sql-intro-mobile">SQL is my daily driver for pulling, joining and shaping data, mostly on Google BigQuery, Metabase and DBeaver. I use it to build automated reports, feed dashboards and back up discussions with numbers.</p>
+                        <div class="sql-stage-title">SQL toolkit</div>
+                        <div class="sql-card-grid">
+                            <button class="sql-card" onclick="openSQLQuiz()">
+                                <div class="sql-card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                                <span class="sql-card-tag" id="sql-tag-quiz">Quiz</span>
+                                <div class="sql-card-title">Play Quiz</div>
+                                <div class="sql-card-text">SQLingo: ten random questions from the bank. How confident are you? Available in English and Bahasa Indonesia.</div>
+                            </button>
+                            <button class="sql-card" onclick="openSQLGuide()">
+                                <div class="sql-card-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                                <span class="sql-card-tag">Workflow</span>
+                                <div class="sql-card-title">Project Guide</div>
+                                <div class="sql-card-text">How a typical SQL project flows, from data source to automated report, dashboard or discussion.</div>
+                            </button>
+                            <button class="sql-card" onclick="openSQLFlashcards()">
+                                <div class="sql-card-icon"><i class="fa-solid fa-clone"></i></div>
+                                <span class="sql-card-tag" id="sql-tag-flash">Flashcards</span>
+                                <div class="sql-card-title">Flip Cards</div>
+                                <div class="sql-card-text">Tap-to-flip flashcards covering the core clauses and functions.</div>
+                            </button>
+                            <button class="sql-card" onclick="openSQLChat()">
+                                <div class="sql-card-icon"><i class="fa-solid fa-comments"></i></div>
+                                <span class="sql-card-tag">EN / ID</span>
+                                <div class="sql-card-title">Chat Log</div>
+                                <div class="sql-card-text">How I learned SQL, told as a chat. Pick your replies along the way.</div>
+                            </button>
                         </div>
                     </div>
+
+                    <!-- Bar shown inside a mode -->
+                    <div id="sql-bar" class="sql-bar" style="display: none;">
+                        <button class="sql-bar-back" onclick="backToSQLMenu()"><i class="fa-solid fa-arrow-left"></i> Menu</button>
+                        <div class="sql-tabs" role="tablist">
+                            <button class="sql-tab" id="sql-tab-quiz" onclick="openSQLQuiz()"><i class="fa-solid fa-gamepad"></i> Play Quiz</button>
+                            <button class="sql-tab" id="sql-tab-guide" onclick="openSQLGuide()"><i class="fa-solid fa-diagram-project"></i> Project Guide</button>
+                            <button class="sql-tab" id="sql-tab-flash" onclick="openSQLFlashcards()"><i class="fa-solid fa-clone"></i> Flip Cards</button>
+                            <button class="sql-tab" id="sql-tab-chat" onclick="openSQLChat()"><i class="fa-solid fa-comments"></i> Chat Log</button>
+                        </div>
+                        <div class="toggle-switch" id="lang-toggle" onclick="toggleSQLLang()">
+                            <div class="toggle-label toggle-label-left">EN</div><div class="toggle-knob toggle-knob-text">EN</div><div class="toggle-label toggle-label-right">ID</div>
+                        </div>
+                    </div>
+
+                    <!-- Play Quiz -->
+                    <div id="sql-screen-quiz" class="sql-screen" style="display: none;">
+                        <div class="sql-body">
+                            <div id="sql-game-ui" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+                                <div class="sql-mode-title">SQLingo: How confident are you?</div>
+                                <div class="quiz-score-board"><span id="q-progress">Question 1/10</span><span id="q-score">Score: 0</span></div>
+                                <div class="quiz-card"><div class="q-topic">SQL Basics</div><div id="q-text" class="q-text">Loading question...</div><div id="q-options" class="q-options"></div></div>
+                                <div id="q-explanation" class="explanation-box"><div class="exp-title">EXPLANATION</div><div id="exp-text" class="exp-text">...</div></div>
+                                <button id="btn-next-q" class="btn-next" onclick="nextQuestion()">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <div id="sql-results-ui" class="results-screen">
+                                <div class="res-score" id="final-score">80</div><div class="res-title" id="tier-title">SQL Master</div><div class="res-text" id="tier-text">You are a wizard!</div>
+                                <button class="btn-next" style="display:inline-block;" onclick="openSQLQuiz(true)">Play Again</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Guide -->
+                    <div id="sql-screen-guide" class="sql-screen" style="display: none;">
+                        <div class="sql-body-guide">
+                            <div class="guide-title">PROJECT GUIDE</div><div class="guide-subtitle">(Most common use)</div>
+                            <div class="fc-wrapper">
+                                <div class="fc-box"><div class="fc-box-title">DATA SOURCE</div>(Database, dummy training data, etc.)</div>
+                                <i class="fa-solid fa-arrow-right fc-arrow desktop-only"></i><i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i>
+                                <div class="fc-box">Data processing (joining, filtering, etc.)</div>
+                                <div class="fc-branch-arrows desktop-only"><i class="fa-solid fa-arrow-right fc-arrow arrow-up-right"></i><i class="fa-solid fa-arrow-right fc-arrow"></i><i class="fa-solid fa-arrow-right fc-arrow arrow-down-right"></i></div>
+                                <div class="fc-col">
+                                    <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Refine the query to be more dynamic, export, then schedule &rarr; <b>automated report</b></div>
+                                    <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Connect the query result to Data Visualization tools &rarr; <b>input for dashboard</b></div>
+                                    <i class="fa-solid fa-arrow-down fc-arrow mobile-only"></i><div class="fc-box">Call out specific metrics and communicate to stakeholders &rarr; <b>data-driven discussion</b></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Cards -->
+                    <div id="sql-screen-flash" class="sql-screen" style="display: none;">
+                        <div class="sql-body-flash">
+                            <div class="tap-hint">Tap card to reveal definition</div>
+                            <div class="flashcard-wrapper" id="flashcard-container" onclick="flipCard()">
+                                <div class="flashcard-inner"><div class="flashcard-front" id="flash-term">SELECT</div><div class="flashcard-back" id="flash-def">Picks which columns you want to see</div></div>
+                            </div>
+                            <button class="dice-btn" onclick="randomizeCard()"><i class="fa-solid fa-dice"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Log -->
+                    <div id="sql-screen-chat" class="sql-screen" style="display: none;">
+                        <div class="chat-container" id="chat-container">
+                            <div id="chat-history-area" style="display: flex; flex-direction: column; gap: 10px; width: 100%;"></div>
+                            <div class="typing-indicator" id="typing-indicator">
+                                <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
+                            </div>
+                            <div class="chat-choices" id="chat-choices-area"></div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
-
-            <div id="sql-screen-flash" style="display: none; height: 100%; flex-direction: column;">
-                <div class="sql-header">
-                    <button class="btn-sql-back" onclick="backToSQLMenu()"><i class="fa-solid fa-arrow-left"></i></button>
-                    <div class="sql-title">SQL Flip Cards</div>
-                </div>
-                <div class="sql-body-flash">
-                    <div class="tap-hint">Tap card to reveal definition</div>
-                    <div class="flashcard-wrapper" id="flashcard-container" onclick="flipCard()">
-                        <div class="flashcard-inner"><div class="flashcard-front" id="flash-term">SELECT</div><div class="flashcard-back" id="flash-def">Picks which columns you want to see</div></div>
-                    </div>
-                    <button class="dice-btn" onclick="randomizeCard()"><i class="fa-solid fa-dice"></i></button>
-                </div>
-            </div>
-
-            <div id="sql-screen-chat" style="display: none; height: 100%; flex-direction: column; background: var(--sql-bg);">
-                <div class="sql-header">
-                    <button class="btn-sql-back" onclick="backToSQLMenu()"><i class="fa-solid fa-arrow-left"></i></button>
-                    <div class="sql-title">Messages</div>
-                    <div class="toggle-switch" id="lang-toggle-chat" onclick="toggleSQLLang()">
-                        <div class="toggle-label toggle-label-left">EN</div><div class="toggle-knob toggle-knob-text">EN</div><div class="toggle-label toggle-label-right">ID</div>
-                    </div>
-                </div>
-                <div class="chat-container" id="chat-container">
-                    <div id="chat-history-area" style="display: flex; flex-direction: column; gap: 10px; width: 100%;"></div>
-                    <div class="typing-indicator" id="typing-indicator">
-                        <div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>
-                    </div>
-                    <div class="chat-choices" id="chat-choices-area"></div>
-                </div>
-            </div>
-
         </div>
     </div>
 
@@ -1923,16 +2013,27 @@ print("\nDone.")
             }
         }
 
+        // SQL window: one landing menu plus four modes (quiz / guide / flash / chat) inside the stage
+        const SQL_MODES = ['menu', 'quiz', 'guide', 'flash', 'chat'];
+        let sqlChatStarted = false;
+        function sqlShow(mode) {
+            SQL_MODES.forEach(m => { document.getElementById('sql-screen-' + m).style.display = (m === mode) ? 'flex' : 'none'; });
+            document.getElementById('sql-bar').style.display = (mode === 'menu') ? 'none' : 'flex';
+            ['quiz', 'guide', 'flash', 'chat'].forEach(m => document.getElementById('sql-tab-' + m).classList.toggle('active', m === mode));
+            document.getElementById('lang-toggle').style.display = (mode === 'quiz' || mode === 'chat') ? '' : 'none';
+        }
         function startSQLApp() {
             closeModalDirect('modal-toolkit');
+            document.getElementById('sql-tag-quiz').innerText = ALL_QUESTIONS.length + ' questions';
+            document.getElementById('sql-tag-flash').innerText = FLASHCARD_DATA.length + ' terms';
             const app = document.getElementById('app-overlay-sql'); app.style.display = 'flex'; setTimeout(() => app.classList.add('active'), 10);
-            document.getElementById('sql-screen-menu').style.display = 'flex'; document.getElementById('sql-screen-quiz').style.display = 'none';
-            document.getElementById('sql-screen-guide').style.display = 'none'; document.getElementById('sql-screen-flash').style.display = 'none';
-            document.getElementById('sql-screen-chat').style.display = 'none';
+            sqlShow('menu');
         }
-        function closeSQLApp() { const app = document.getElementById('app-overlay-sql'); app.classList.remove('active'); setTimeout(() => { app.style.display = 'none'; openModal('modal-toolkit'); }, 300); }
-        function backToSQLMenu() { document.getElementById('sql-screen-quiz').style.display = 'none'; document.getElementById('sql-screen-guide').style.display = 'none'; document.getElementById('sql-screen-flash').style.display = 'none'; document.getElementById('sql-screen-chat').style.display = 'none'; document.getElementById('sql-screen-menu').style.display = 'flex'; }
-        function openSQLGuide() { document.getElementById('sql-screen-menu').style.display = 'none'; document.getElementById('sql-screen-guide').style.display = 'flex'; }
+        function sqlHide(after) { const app = document.getElementById('app-overlay-sql'); app.classList.remove('active'); setTimeout(() => { app.style.display = 'none'; if (after) after(); }, 300); }
+        function closeSQLApp() { sqlHide(() => openModal('modal-toolkit')); }
+        function sqlOverlayClick(e) { if (e.target.id === 'app-overlay-sql') sqlHide(); }
+        function backToSQLMenu() { sqlShow('menu'); }
+        function openSQLGuide() { sqlShow('guide'); }
 
 
         // ==========================================
@@ -1941,7 +2042,7 @@ print("\nDone.")
         const FLASHCARD_DATA = [
             { term: "SELECT", def: "Picks which columns you want to see" }, { term: "FROM", def: "Specifies the table where the data lives" }, { term: "AS", def: "Renames a column or table (Aliasing)" }, { term: "DISTINCT", def: "Returns only unique values" }, { term: "WHERE", def: "Filters rows based on a condition" }, { term: "AND / OR", def: "Combines multiple filters" }, { term: "IN", def: "Matches values against a list" }, { term: "BETWEEN", def: "Filters within a range (inclusive)" }, { term: "LIKE", def: "Searches for a pattern" }, { term: "IS NULL", def: "Finds empty/missing data" }, { term: "GROUP BY", def: "Collapses rows into summary rows" }, { term: "COUNT()", def: "Returns the number of rows" }, { term: "SUM() / AVG()", def: "Calculates total or average" }, { term: "MIN() / MAX()", def: "Finds lowest or highest value" }, { term: "HAVING", def: "Filters after you've grouped data" }, { term: "INNER JOIN", def: "Returns matching records in both tables" }, { term: "LEFT JOIN", def: "Returns all left records, plus right matches" }, { term: "COALESCE()", def: "Returns first non-null value" }, { term: "ORDER BY", def: "Sorts results" }, { term: "CASE WHEN", def: "The IF-THEN of SQL" }
         ];
-        function openSQLFlashcards() { document.getElementById('sql-screen-menu').style.display = 'none'; document.getElementById('sql-screen-flash').style.display = 'flex'; randomizeCard(); }
+        function openSQLFlashcards() { sqlShow('flash'); randomizeCard(); }
         function flipCard() { document.getElementById('flashcard-container').classList.toggle('is-flipped'); }
         function randomizeCard() { const c = document.getElementById('flashcard-container'); if (c.classList.contains('is-flipped')) { c.classList.remove('is-flipped'); setTimeout(setNewCardData, 300); } else { setNewCardData(); } }
         function setNewCardData() { let newIndex; do { newIndex = Math.floor(Math.random() * FLASHCARD_DATA.length); } while (newIndex === currentCardIndex); currentCardIndex = newIndex; document.getElementById('flash-term').innerText = FLASHCARD_DATA[currentCardIndex].term; document.getElementById('flash-def').innerText = FLASHCARD_DATA[currentCardIndex].def; }
@@ -2000,9 +2101,8 @@ print("\nDone.")
         };
 
         function openSQLChat() {
-            document.getElementById('sql-screen-menu').style.display = 'none';
-            document.getElementById('sql-screen-chat').style.display = 'flex';
-            if(chatHistoryData.length === 0) { startChatNode('node1'); } 
+            sqlShow('chat');
+            if (!sqlChatStarted) { sqlChatStarted = true; startChatNode('node1'); } else { chatScrollToBottom(); }
         }
 
         async function startChatNode(nodeKey) {
@@ -2132,8 +2232,13 @@ print("\nDone.")
             {id: 1045, topic: "SQL", question: {en: "Which is the most appropriate constraint to put on the `email` column of a `users` table?", id: "Constraint mana yang paling sesuai untuk diletakkan di kolom `email` pada tabel `users`?"}, options: {a: { en: "PRIMARY KEY", id: "PRIMARY KEY" }, b: { en: "NOT NULL", id: "NOT NULL" }, c: { en: "CHECK", id: "CHECK" }, d: { en: "UNIQUE", id: "UNIQUE" }}, correctAnswer: "d", explanation: {en: "Emails must be unique for each user but are not typically used as the primary key. NOT NULL is also often applied, but UNIQUE is the key distinguishing constraint.", id: "Email harus unik untuk setiap pengguna tetapi biasanya tidak digunakan sebagai primary key. NOT NULL juga sering diterapkan, tetapi UNIQUE adalah batasan pembeda yang utama."}}
         ];
 
-        function openSQLQuiz() {
-            document.getElementById('sql-screen-menu').style.display = 'none'; document.getElementById('sql-screen-quiz').style.display = 'flex';
+        function openSQLQuiz(forceNew) {
+            // Switching tabs keeps a quiz in progress (or its result screen); only "Play Again" or a fresh start reshuffles.
+            const quizScreen = document.getElementById('sql-screen-quiz');
+            const onResults = quizScreen.style.display === 'flex' && document.getElementById('sql-results-ui').style.display === 'flex';
+            const inProgress = sessionQuestions.length > 0 && qIndex < sessionQuestions.length;
+            sqlShow('quiz');
+            if (!forceNew && (onResults || inProgress)) return;
             document.getElementById('sql-game-ui').style.display = 'flex'; document.getElementById('sql-results-ui').style.display = 'none';
             
             const shuffled = shuffleArray([...ALL_QUESTIONS]); 
